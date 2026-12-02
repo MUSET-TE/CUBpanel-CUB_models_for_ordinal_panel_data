@@ -1,5 +1,5 @@
-# cub_cup_time
-Project to develop  time/longitudinal versions of the CUB and CUP models, in simple and hierarchical variants
+# CUB panel – CUB models for ordinal panel data
+Project to develop the panel version of the CUB model, with shelter effects - CUBpanel 
 
 Panel CUB models for repeated ordinal ratings, with a **free shelter effect**:
 an `R`/`shiny` application and a dependency-light estimation engine.
