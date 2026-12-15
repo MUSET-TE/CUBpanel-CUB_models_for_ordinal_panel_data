@@ -1,37 +1,41 @@
-# CUB panel – CUB models for ordinal panel data
-Project to develop the panel version of the CUB model, with shelter effects - CUBpanel 
+# CUBpanel – CUB models for ordinal panel data
 
-Panel CUB models for repeated ordinal ratings, with a **free shelter effect**:
-an `R`/`shiny` application and a dependency-light estimation engine.
+Panel CUB models for repeated ordinal ratings with a free shelter effect: a shifted
+binomial for evaluation, a discrete uniform for indecision and a point mass at an
+analyst-declared category for refuge, each with its own logistic predictor, together
+with correlated respondent effects and observation-driven persistence.
 
-A rating is modelled as a mixture of three components, each with a logistic
-predictor of its own:
+## Branches
 
-* a **shifted binomial**, carrying evaluation (`phi`);
-* a **discrete uniform**, carrying indecision (`upsilon`);
-* a **point mass** at an analyst-declared category, carrying retreat to a
-  refuge (`delta`).
+| Branch | Content |
+|---|---|
+| `CUBpanel_methodology` | replication archive of the methodological article (R package source, derived GSS data, scripts, saved results, figures) |
+| `CUBpanel_R_Shiny_application` | the R package **CUBpanel** and its Shiny interface, as described in the software article |
 
-Because the three predictors are separate, a covariate may raise indecision
-while leaving evaluation untouched, and the software reports that as such.
-A positive coefficient always means *more of the quantity named in its own
-equation*; complements are never tabulated.
-
-## Install and run
+Start the Shiny application directly from GitHub (needs R and the `shiny` package):
 
 ```r
-install.packages("shiny")            # required
-install.packages("readxl")           # optional: .xlsx upload
-shiny::runApp(".")
+shiny::runGitHub("CUBpanel-CUB_models_for_ordinal_panel_data", "MUSET-TE",
+                 ref = "CUBpanel_R_Shiny_application")
 ```
 
-## Licence
+or install the R package:
 
-All code and data in this repository are licensed under the terms described in
-[`LICENSE`](./LICENSE).
+```r
+remotes::install_github("MUSET-TE/CUBpanel-CUB_models_for_ordinal_panel_data",
+                        ref = "CUBpanel_R_Shiny_application")
+```
 
-## Acknowledgement
-This work was supported by a grant of the Ministry of Research, Innovation and Digitization, CNCS - UEFISCDI, project number PN-IV-P2-2.1-TE-2023-1317, within PNCDI IV. 
+## License
 
-## Cite
-Use is restricted to academic, non-commercial purposes only. Citation of the following article is required: TBA upon publication
+GNU General Public License, version 3 (see `LICENSE`).
+
+## Acknowledgment
+
+This work was supported by a grant of the Ministry of Research, Innovation and
+Digitization, CNCS - UEFISCDI, project number PN-IV-P2-2.1-TE-2023-1317, within PNCDI IV.
+
+## How to cite
+
+Please cite the articles (references will be added upon publication) and the
+Zenodo record of the version you use.
