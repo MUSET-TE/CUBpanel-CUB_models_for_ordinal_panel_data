@@ -7,3 +7,4 @@
 ^README\.md$
 ^R/_disable_autoload\.R$
 ^\.github$
+^docs$

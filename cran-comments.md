@@ -8,7 +8,6 @@ This is a new submission: CUBpanel 0.9.2.
   - Windows (windows-latest): R release and R devel
   - macOS (macos-latest): R release
   - Ubuntu (ubuntu-latest): R release and R devel
-* Local: Ubuntu 24.04, R 4.3.3
 
 ## R CMD check results
 

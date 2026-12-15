@@ -10,6 +10,8 @@ modelled as a mixture of a graded evaluation (shifted binomial), indecision (dis
 uniform) and retreat to a refuge category (point mass), each with its own covariates,
 together with respondent effects and persistence of the previous answer.
 
+A step-by-step user's guide is in [`docs/CUBpanel_user_guide.pdf`](docs/CUBpanel_user_guide.pdf).
+
 ## Run the application
 
 The application needs only R (>= 4.0.0) and the `shiny` package. One line starts it
@@ -61,6 +63,8 @@ The file `inst/extdata/gss_panel.csv` (outcome POLVIEWS) is a second example.
   `system.file("replication", "replication.R", package = "CUBpanel")`): simulated
   panels and the GSS application.
 * `replication/monte_carlo.R`: the repeated-sampling study (Section 4.2, Table 9).
+* `replication/compare_with_CUB.R`: the comparison with the CRAN package **CUB** (Section 3.2,
+  Table 3); needs the packages `CUB` and `Formula`.
 
 ## Repository layout
 
@@ -71,6 +75,7 @@ The file `inst/extdata/gss_panel.csv` (outcome POLVIEWS) is a second example.
 | `R/`, `man/`, `tests/`, `DESCRIPTION`, `NAMESPACE` | the R package |
 | `inst/extdata/` | example data |
 | `inst/replication/`, `replication/` | replication scripts |
+| `docs/CUBpanel_user_guide.pdf` | step-by-step user's guide for the application |
 
 ## License
 
