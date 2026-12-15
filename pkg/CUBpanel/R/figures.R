@@ -55,7 +55,7 @@ cub_png <- function(expr, file, width = 2200, height = 1100, res = 180) {
 #' @rdname cub_figures
 #' @export
 cub_plot_waves <- function(D, R = NA_real_, main = NULL) {
-  cub_par()
+  .op <- cub_par(); on.exit(graphics::par(.op), add = TRUE)
   tw <- D$tab_wave
   waves <- rownames(tw); nw <- length(waves)
   cols <- .cub_wave_cols(nw)
@@ -97,7 +97,7 @@ cub_plot_waves_pair <- function(D1, R1, lab1, D2, R2, lab2) {
 #' @rdname cub_figures
 #' @export
 cub_plot_within <- function(D) {
-  cub_par(mar = c(4.1, 10.5, 2.4, 1.1))
+  .op <- cub_par(mar = c(4.1, 10.5, 2.4, 1.1)); on.exit(graphics::par(.op), add = TRUE)
   w <- sort(D$wsh)
   bp <- graphics::barplot(w, horiz = TRUE, las = 1, col = grey(0.55),
                           border = NA, xlim = c(0, max(c(w, 0.6)) * 1.18),
@@ -113,7 +113,7 @@ cub_plot_within <- function(D) {
 #' @rdname cub_figures
 #' @export
 cub_plot_dispersion <- function(series, m = NULL, k = 8L) {
-  cub_par()
+  .op <- cub_par(); on.exit(graphics::par(.op), add = TRUE)
   if (!length(series)) { graphics::plot.new(); return(invisible(NULL)) }
   if (is.null(m)) m <- series[[1]]$D$m
   oct <- function(y, mu, mm) {
@@ -161,7 +161,7 @@ cub_plot_dispersion <- function(series, m = NULL, k = 8L) {
 #' @rdname cub_figures
 #' @export
 cub_plot_weights <- function(D, post, main = NULL) {
-  cub_par()
+  .op <- cub_par(); on.exit(graphics::par(.op), add = TRUE)
   u <- pmax(post$ups, 1e-300); d <- pmax(post$del, 1e-300)
   o <- order(D$y, u)
   if (is.null(main))
@@ -192,7 +192,7 @@ cub_plot_profiles <- function(rho = NULL, s1_grid = NULL, s1 = NULL) {
   op <- graphics::par(mfrow = c(1, 2)); on.exit(graphics::par(op), add = TRUE)
   cut1 <- stats::qchisq(0.95, 1)
 
-  cub_par()
+  .op <- cub_par(); on.exit(graphics::par(.op), add = TRUE)
   if (!is.null(rho) && !is.null(rho$prof) && nrow(rho$prof) >= 2L) {
     pr <- rho$prof
     graphics::plot(pr$rho, pr$deviance, type = "o", pch = 16, lwd = 1.8,
@@ -217,7 +217,7 @@ cub_plot_profiles <- function(rho = NULL, s1_grid = NULL, s1 = NULL) {
     graphics::title(main = "(a)  correlation profile: not applicable or not run")
   }
 
-  cub_par()
+  .op <- cub_par(); on.exit(graphics::par(.op), add = TRUE)
   if (!is.null(s1_grid) && nrow(s1_grid) >= 2L) {
     graphics::plot(s1_grid$sigma2_1, s1_grid$deviance, type = "o", pch = 16,
                    lwd = 1.8, cex = 0.95, col = grey(0.12),
@@ -247,7 +247,7 @@ cub_plot_profiles <- function(rho = NULL, s1_grid = NULL, s1 = NULL) {
 cub_plot_diagnostics <- function(D, g, label = "") {
   op <- graphics::par(mfrow = c(2, 2)); on.exit(graphics::par(op), add = TRUE)
 
-  cub_par()
+  .op <- cub_par(); on.exit(graphics::par(.op), add = TRUE)
   dw <- as.numeric(g$diss_wave); wv <- seq_along(dw)
   graphics::plot(wv, dw, type = "o", pch = 16, lwd = 1.8, col = grey(0.12),
                  xaxt = "n", ylim = c(0, max(c(dw, 0.05)) * 1.3),
@@ -260,7 +260,7 @@ cub_plot_diagnostics <- function(D, g, label = "") {
   graphics::text(min(wv), g$diss, sprintf("pooled %.4f", g$diss), pos = 3,
                  cex = 0.75)
 
-  cub_par()
+  .op <- cub_par(); on.exit(graphics::par(.op), add = TRUE)
   mx <- max(c(g$obs, g$fit))
   bp <- graphics::barplot(rbind(g$obs, g$fit), beside = TRUE,
                           names.arg = seq_len(D$m),
@@ -275,7 +275,7 @@ cub_plot_diagnostics <- function(D, g, label = "") {
   graphics::text(mean(bp[, D$cs]), mx * 1.16, sprintf("c = %d", D$cs),
                  cex = 0.78)
 
-  cub_par()
+  .op <- cub_par(); on.exit(graphics::par(.op), add = TRUE)
   br <- g$binres
   graphics::plot(br$mu, br$resid, pch = 16, cex = 1.1, col = grey(0.12),
                  ylim = range(c(br$resid, br$band, -br$band)) * 1.25,
@@ -287,7 +287,7 @@ cub_plot_diagnostics <- function(D, g, label = "") {
   graphics::lines(br$mu, br$band, lty = 2)
   graphics::lines(br$mu, -br$band, lty = 2)
 
-  cub_par()
+  .op <- cub_par(); on.exit(graphics::par(.op), add = TRUE)
   Up <- g$post$Up; Qu <- g$pred$Uq
   if (is.null(Qu) || all(Qu == 0)) {
     graphics::plot.new()
@@ -321,7 +321,7 @@ cub_plot_memory <- function(MP, m, rho_f = NA_real_, rho_u = NA_real_) {
   }
   op <- graphics::par(mfrow = c(1, 2)); on.exit(graphics::par(op), add = TRUE)
 
-  cub_par()
+  .op <- cub_par(); on.exit(graphics::par(.op), add = TRUE)
   graphics::plot(MP$previous, MP$phi, type = "o", pch = 16, lwd = 2,
                  cex = 1.05, col = grey(0.12), ylim = c(0, 1), xaxt = "n",
                  xlab = "previous observed rating", ylab = "fitted weight",
@@ -339,7 +339,7 @@ cub_plot_memory <- function(MP, m, rho_f = NA_real_, rho_u = NA_real_) {
                    pch = c(16, 1, NA), lty = c(1, 1, 3),
                    col = c(grey(0.12), grey(0.42), grey(0.6)))
 
-  cub_par()
+  .op <- cub_par(); on.exit(graphics::par(.op), add = TRUE)
   graphics::plot(MP$previous, MP$ER, type = "o", pch = 16, lwd = 2, cex = 1.05,
                  col = grey(0.12), xaxt = "n",
                  ylim = range(MP$ER) + c(-0.15, 0.15),
@@ -361,7 +361,7 @@ cub_plot_memory <- function(MP, m, rho_f = NA_real_, rho_u = NA_real_) {
 #' @rdname cub_figures
 #' @export
 cub_plot_ladder <- function(ladder) {
-  cub_par(mar = c(8.5, 4.3, 2.4, 1.1))
+  .op <- cub_par(mar = c(8.5, 4.3, 2.4, 1.1)); on.exit(graphics::par(.op), add = TRUE)
   tb <- ladder$table
   k <- seq_len(nrow(tb))
   rng <- range(c(tb$AIC, tb$BIC_N))
