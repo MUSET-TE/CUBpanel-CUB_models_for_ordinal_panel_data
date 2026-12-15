@@ -6,3 +6,4 @@
 ^.*\.Rproj$
 ^README\.md$
 ^R/_disable_autoload\.R$
+^\.github$
