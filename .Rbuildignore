@@ -8,3 +8,4 @@
 ^R/_disable_autoload\.R$
 ^\.github$
 ^docs$
+^CITATION\.cff$
