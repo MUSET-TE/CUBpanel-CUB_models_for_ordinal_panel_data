@@ -1,15 +1,22 @@
 ## Submission
 
-First submission of CUBpanel 0.9.2.
+This is a new submission: CUBpanel 0.9.2.
 
 ## Test environments
 
-* Ubuntu 24.04, R 4.3.3: R CMD check --as-cran
-* (add: win-builder R-devel and R-release, macOS) 
+* GitHub Actions, R CMD check --as-cran:
+  - Windows (windows-latest): R release and R devel
+  - macOS (macos-latest): R release
+  - Ubuntu (ubuntu-latest): R release and R devel
+* Local: Ubuntu 24.04, R 4.3.3
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes (apart from environment-specific notes).
+There were no ERRORs or WARNINGs.
 
-The example of `cubpanel_analyse()` takes about 7 s and is therefore
-wrapped in \donttest{}.
+## Notes for the reviewers
+
+The example of cubpanel_analyse() takes more than 5 seconds and is
+therefore wrapped in \donttest{}. The Shiny interface (cubpanel_app())
+requires the suggested package 'shiny' and checks for it with
+requireNamespace() before starting.
