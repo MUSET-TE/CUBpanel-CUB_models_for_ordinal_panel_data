@@ -1,0 +1,8 @@
+^replication$
+^LICENSE$
+^app\.R$
+^cran-comments\.md$
+^\.Rproj\.user$
+^.*\.Rproj$
+^README\.md$
+^R/_disable_autoload\.R$

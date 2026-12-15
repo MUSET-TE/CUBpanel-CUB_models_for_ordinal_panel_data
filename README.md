@@ -1,26 +1,44 @@
-# CUBpanel: an R package and Shiny application for ordinal panel data (branch `CUBpanel_R_Shiny_application`)
+# CUBpanel: a Shiny application for ordinal panel data
 
-Panel CUB models with a shelter component for repeated ordinal ratings. This branch
-contains the R package **CUBpanel** (version 0.9.2) described in the software article.
-The methodology article and its replication archive are on the branch
-`CUBpanel_methodology`.
+**Branch `CUBpanel_R_Shiny_application`** — the CUBpanel Shiny application and the R
+package behind it. The methodology article and its replication archive are on the
+branch `CUBpanel_methodology`.
 
-## Installation
+CUBpanel fits panel CUB models with a shelter component to repeated ordinal ratings
+(for example, Likert-type survey answers collected over several waves). Each answer is
+modelled as a mixture of a graded evaluation (shifted binomial), indecision (discrete
+uniform) and retreat to a refuge category (point mass), each with its own covariates,
+together with respondent effects and persistence of the previous answer.
+
+## Run the application
+
+The application needs only R (>= 4.0.0) and the `shiny` package. One line starts it
+directly from GitHub; the first time, it also installs the CUBpanel package:
+
+```r
+install.packages("shiny")
+shiny::runGitHub("CUBpanel-CUB_models_for_ordinal_panel_data", "MUSET-TE",
+                 ref = "CUBpanel_R_Shiny_application")
+```
+
+In the application: upload a long-format file (.csv, .txt, .rds; .xlsx with the
+optional `readxl` package), assign the respondent, wave and response columns, declare
+the number of categories and the shelter category, choose the covariates of the three
+equations, and run. The application fits the full ladder of specifications and
+exports the report, an R script that reproduces it, and the figures. It contains no
+statistics of its own: every number comes from the package functions, so the
+application and the command line give identical results.
+
+## The R package
 
 ```r
 # install.packages("remotes")
 remotes::install_github("MUSET-TE/CUBpanel-CUB_models_for_ordinal_panel_data",
                         ref = "CUBpanel_R_Shiny_application")
-```
-
-Suggested packages: `shiny` (graphical interface), `readxl` (.xlsx upload), `testthat`.
-
-## Example
-
-```r
 library(CUBpanel)
+cubpanel_app()            # the same application, from the installed package
 
-## GSS case study of the article (outcome Y = 8 - EQWLTH, shelter at the midpoint)
+## command-line use, GSS example shipped with the package
 d <- read.csv(system.file("extdata", "gss_eqwlth_panel.csv", package = "CUBpanel"))
 D <- cub_prepare(d, id = "Respondent", time = "Period", response = "Y",
                  m = 7, shelter_cat = 4,
@@ -31,17 +49,28 @@ D <- cub_prepare(d, id = "Respondent", time = "Period", response = "Y",
 an <- cubpanel_analyse(D)
 summary(an)
 plot(an, "ladder")
-cubpanel_app()          # graphical interface
 ```
 
-## Replication
+The package depends only on base R (`stats`, `graphics`, `grDevices`, `utils`,
+`parallel`) and is prepared for submission to CRAN (`R CMD check --as-cran` passes).
+The file `inst/extdata/gss_panel.csv` (outcome POLVIEWS) is a second example.
 
-* `inst/replication/replication.R` (installed with the package, see
-  `system.file("replication", "replication.R", package = "CUBpanel")`): simulated panels
-  and the GSS application of the software article.
+## Replication of the software article
+
+* `inst/replication/replication.R` (also installed with the package:
+  `system.file("replication", "replication.R", package = "CUBpanel")`): simulated
+  panels and the GSS application.
 * `replication/monte_carlo.R`: the repeated-sampling study (Section 4.2, Table 9).
 
-The file `inst/extdata/gss_panel.csv` (outcome POLVIEWS) is kept as an additional example.
+## Repository layout
+
+| Path | Content |
+|---|---|
+| `app.R` | entry point used by `shiny::runGitHub()` |
+| `inst/shiny/app.R` | the application itself |
+| `R/`, `man/`, `tests/`, `DESCRIPTION`, `NAMESPACE` | the R package |
+| `inst/extdata/` | example data |
+| `inst/replication/`, `replication/` | replication scripts |
 
 ## License
 
