@@ -110,4 +110,4 @@ PNCDI IV.
 
 Mare, C., & Stanca, L. Evaluation, indecision or refuge? A dynamic panel mixture
 model for ordinal survey ratings. Manuscript submitted for publication.
-Please also cite this archive through its Zenodo DOI (see `CITATION.cff`).
+Please also cite this archive: https://doi.org/10.5281/zenodo.25249279

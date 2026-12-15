@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software or replication archive, please cite it as below."
 title: "CUBpanel: replication archive for 'Evaluation, Indecision or Refuge? A Dynamic Panel Mixture Model for Ordinal Survey Ratings'"
 version: 0.9.2
+doi: 10.5281/zenodo.25249279
 license: GPL-3.0-only
 repository-code: "https://github.com/MUSET-TE/CUBpanel-CUB_models_for_ordinal_panel_data/tree/CUBpanel_methodology"
 type: software
