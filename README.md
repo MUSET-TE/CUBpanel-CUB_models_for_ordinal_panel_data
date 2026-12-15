@@ -77,6 +77,11 @@ The file `inst/extdata/gss_panel.csv` (outcome POLVIEWS) is a second example.
 | `inst/replication/`, `replication/` | replication scripts |
 | `docs/CUBpanel_user_guide.pdf` | step-by-step user's guide for the application |
 
+## How to cite
+
+The version described in the software article is archived at
+https://doi.org/10.5281/zenodo.25259047 (see also `CITATION.cff`).
+
 ## License
 
 GNU General Public License, version 3 (see `LICENSE`).
