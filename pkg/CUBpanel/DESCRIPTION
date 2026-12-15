@@ -11,15 +11,20 @@ Authors@R: c(person("Codruta", "Mare", email = "codruta.mare@ubbcluj.ro",
 Description: Maximum likelihood estimation of a three-component mixture for
     repeated ordinal ratings: a shifted binomial for feeling, a discrete
     uniform for uncertainty and a point mass at an analyst-declared shelter
-    category.  Each component has its own logistic predictor.  Correlated
-    respondent effects enter the feeling and uncertainty equations through
-    a Cholesky-parameterised covariance, integrated by a fixed, certified
-    Gauss-Hermite product rule.  The package fits a ladder of nested
-    specifications (pooled, dynamic, random effects, correlated random
-    effects), and reports boundary-aware tests, clustered standard errors,
-    two average marginal effects per coefficient, a pre-fit dispersion
-    diagnostic, quadrature certification and a collapse audit.
+    category, extending the CUB models of D'Elia and Piccolo (2005)
+    <doi:10.1016/j.csda.2004.06.012> and Iannario and Piccolo (2016)
+    <doi:10.1007/s10260-015-0316-9> to panel data.  Each component has its
+    own logistic predictor.  Correlated respondent effects enter the feeling
+    and uncertainty equations through a Cholesky-parameterized covariance,
+    integrated by a fixed, certified Gauss-Hermite product rule.  The package
+    fits a ladder of nested specifications (pooled, dynamic, random effects,
+    correlated random effects) and reports boundary-aware tests, clustered
+    standard errors, two average marginal effects per coefficient, a pre-fit
+    dispersion diagnostic, quadrature certification and a collapse audit.  A
+    'shiny' interface runs the same analyses without code.
 License: GPL-3
+URL: https://github.com/MUSET-TE/CUBpanel-CUB_models_for_ordinal_panel_data
+BugReports: https://github.com/MUSET-TE/CUBpanel-CUB_models_for_ordinal_panel_data/issues
 Encoding: UTF-8
 Depends: R (>= 4.0.0)
 Imports: stats, graphics, grDevices, utils, parallel
