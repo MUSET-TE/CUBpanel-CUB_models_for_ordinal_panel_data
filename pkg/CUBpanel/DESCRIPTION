@@ -1,0 +1,30 @@
+Package: CUBpanel
+Type: Package
+Title: Panel CUB Models with Shelter for Repeated Ordinal Ratings
+Version: 0.9.2
+Authors@R: c(person("Codruta", "Mare", email = "codruta.mare@ubbcluj.ro",
+                    role = c("aut", "cre"),
+                    comment = c(ORCID = "0000-0002-4920-7462")),
+             person("Liana", "Stanca", email = "liana.stanca@ubbcluj.ro",
+                    role = "aut",
+                    comment = c(ORCID = "0000-0003-2453-1511")))
+Description: Maximum likelihood estimation of a three-component mixture for
+    repeated ordinal ratings: a shifted binomial for feeling, a discrete
+    uniform for uncertainty and a point mass at an analyst-declared shelter
+    category.  Each component has its own logistic predictor.  Correlated
+    respondent effects enter the feeling and uncertainty equations through
+    a Cholesky-parameterised covariance, integrated by a fixed, certified
+    Gauss-Hermite product rule.  The package fits a ladder of nested
+    specifications (pooled, dynamic, random effects, correlated random
+    effects), and reports boundary-aware tests, clustered standard errors,
+    two average marginal effects per coefficient, a pre-fit dispersion
+    diagnostic, quadrature certification and a collapse audit.
+License: GPL-3
+Encoding: UTF-8
+Depends: R (>= 4.0.0)
+Imports: stats, graphics, grDevices, utils, parallel
+Suggests: shiny, readxl, testthat (>= 3.0.0)
+Config/testthat/edition: 3
+RoxygenNote: 7.3.1
+NeedsCompilation: no
+ 

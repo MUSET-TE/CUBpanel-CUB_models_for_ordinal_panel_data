@@ -1,0 +1,463 @@
+## CUBpanel analysis report ##########################################
+  CUBpanel 0.9.2 | 2026-12-05 20:30:26 | R 4.0.3 | x86_64-w64-mingw32
+  elapsed 4295.3 s | estimation quadrature Q = 15 | predictive Q = 31
+
+== Data as detected ==================================================
+Respondent / wave / response columns:        Respondent, Period, Y
+Raw records:                                 10114
+Removed by listwise deletion:                950
+Interior gaps in the wave sequence:          84 (dropped)
+Estimation rows (first wave reserved):       4862
+Respondents N:                               2768
+Waves per respondent:                        1..3  (unbalanced)
+Respondents with ONE estimation row:         24.3%
+Respondent effects:                          feeling and uncertainty, correlated (bivariate quadrature)
+Scale m (declared):                          7
+Scale m resolved from max(response):         7
+Observed support:                            {1,2,3,4,5,6,7}
+Declared shelter category c:                 4  (midpoint of the scale)
+Lagged specifications available:             yes (max T_i >= 3)
+
+Additive between-within decomposition on the estimation rows:
+  total 4.031 = between 3.242 + within 0.789   (between share 0.804)
+  moment-based intraclass correlation 0.546  (descriptive only)
+
+Formulas:
+  feeling     ~LogIncome + Unemployed + Educ + Cohort + Female + Black + OtherR + P08 + P10 + Yr2010 + Yr2012 + Yr2014
+  uncertainty ~LowEduc + Cohort + Female
+  shelter     ~Phone + LowEduc
+
+Lag centring constants (the estimator targets the CENTRED intercepts):
+  mean(lag_f) = 0.2171   mean(lag_u) = 0.5544
+
+Correlated-random-effects block (wooldridge):
+  feeling     -> {LogIncome_bar, Unemployed_bar, Educ_bar, Yr2010_bar, Yr2012_bar, Yr2014_bar, y1_f}
+  uncertainty -> {LowEduc_bar, y1_u}
+  (a covariate with within-share below 0.01 contributes no mean,
+   because that mean would be collinear with the covariate itself)
+
+Within-respondent share of variation by covariate:
+           within_share
+LogIncome        0.1327
+Unemployed       0.3617
+Educ             0.0309
+Cohort           0.0000
+Female           0.0000
+Black            0.0000
+OtherR           0.0000
+P08              0.0000
+P10              0.0000
+Yr2010           0.6329
+Yr2012           0.6636
+Yr2014           0.5558
+LowEduc          0.0551
+Phone            0.2917
+
+Relative frequencies by wave and category:
+    Category
+Wave      1      2      3      4      5      6      7
+   2 0.1418 0.0804 0.1240 0.1866 0.1731 0.1051 0.1889
+   3 0.1640 0.0831 0.1297 0.1737 0.1715 0.0985 0.1794
+
+Wave-to-wave transition counts (pooled):
+    To
+From   1   2   3   4   5   6   7
+   1 374  74  57  62  27  22  39
+   2  98  89  75  54  30  18  20
+   3  75  85 153 124 118  35  43
+   4  77  61 139 249 170  74 118
+   5  44  34 109 181 249 117 112
+   6  24  18  39  71 109 114 119
+   7  48  36  44 137 135 116 446
+
+== Pre-fit dispersion diagnostic =====================================
+Both extra components can only ADD dispersion at a fixed conditional
+mean, so the kernel variance (mu-1)(m-mu)/(m-1) is a FLOOR on what the
+family can represent.  One weighted least-squares solve decides it.
+
+Mean dispersion floor  E[V_SB(mu_hat)]:      1.4521
+Conditional residual variance:               3.7795
+Dispersion ratio R:                          2.6028
+E|c - mu_hat|:                               0.4015   (c = 4)
+
+VERDICT: R >= 1: the family has room to work.
+
+
+== Self-checks =======================================================
+Each row compares two computations of the same quantity that agree only
+if the implementation is correct.  C1-C6 and C8 are gates; C7 is a
+reported diagnostic whose verdict is anchored to the scale of the
+inference the quadrature supports.
+
+  id                                                          identity      value tolerance
+  C1                bivariate GH moments to order 4, and orthogonality  1.377e-14   1.0e-10
+  C2                                      sum_r p_itr = 1 at every row  1.110e-15   1.0e-11
+ C3a                        Sigma -> 0: RE rung equals the pooled rung  0.000e+00   1.0e-06
+ C3b                       Sigma -> 0: RE-LAG rung equals the LAG rung  1.819e-12   1.0e-06
+  C4                     analytic gradient against central differences  2.917e-08   1.0e-06
+  C5 vectorised likelihood against a looped reference (60 respondents)  2.842e-14   1.0e-09
+  C6                           sum_i score_i equals the total gradient  2.501e-12   1.0e-09
+  C8               covariance implied by the scaled nodes equals Sigma  1.221e-15   1.0e-10
+  C7                   quadrature accuracy at Q = 15 (aggregate N*err)  1.061e-02   1.0e-02
+       gate           verdict
+       gate                OK
+       gate                OK
+       gate                OK
+       gate                OK
+       gate                OK
+       gate                OK
+       gate                OK
+       gate                OK
+ diagnostic see verdict below
+
+C7: per-respondent error of GH(Q) against a deterministic 301 x 301 product
+  Q err_per_subject implied_aggregate
+  9        3.15e-04          8.73e-01
+ 15        3.83e-06          1.06e-02
+ 21        1.01e-07          2.79e-04
+ 27        4.67e-09          1.29e-05
+  monotone in Q: yes
+  N * err(Q = 15) = 1.06e-02 against a tolerance of 1e-02
+  VERDICT: Q is NOT adequate; Q = 21 is the smallest certified order   (the pessimistic bound; see the Quadrature block for the realised effect)
+  Gates passed: all
+
+== Specification ladder ==============================================
+All rungs fitted to an identical estimation sample (4862 rows, N = 2768): verified by hash
+
+                                 spec  p    loglik     AIC   BIC_N      Diss      KKT
+SB        Shifted binomial (boundary) 13 -11576.12 23178.2 23255.3 0.2885707       ok
+0                         CUBpanel(0) 20  -9348.56 18737.1 18855.6 0.0711945       ok
+LAG                     CUBpanel(LAG) 22  -8336.27 16716.5 16846.9 0.0798599       ok
+RE                       CUBpanel(RE) 23  -9251.80 18549.6 18685.9 0.0857089       ok
+DIAG    CUBpanel(RE-LAG | Sigma diag) 24  -8285.89 16619.8 16762.0 0.0806763 FRONTIER
+RE-LAG               CUBpanel(RE-LAG) 25  -8285.86 16621.7 16769.9 0.0807700 FRONTIER
+CRE-LAG             CUBpanel(CRE-LAG) 34  -8237.18 16542.4 16743.8 0.0828215 FRONTIER
+                                                  frontier best_AIC best_BIC_N
+SB                                                       -                    
+0                                                        -                    
+LAG                                                      -                    
+RE      sigma_1 -> 0; sigma_2 -> infinity (sigma_2 = 7.49)                    
+DIAG                  sigma_2 -> infinity (sigma_2 = 4.48)                    
+RE-LAG                sigma_2 -> infinity (sigma_2 = 4.57)                    
+CRE-LAG               sigma_2 -> infinity (sigma_2 = 4.93)       <<         <<
+
+BIC_N selects:                               CUBpanel(CRE-LAG)
+AIC selects:                                 CUBpanel(CRE-LAG)
+Convergence certificate: per-respondent projected gradient < 1e-04.
+
+FRONTIER: the optimiser stopped on a variance boundary (for example
+sigma_1 -> 0).  The log-likelihood is the maximum on that boundary
+and the regression coefficients are reported as usual; only the
+first-order certificate is not informative there.
+
+Where a frontier flag is raised, boundary tests use the appropriate
+chi-bar-squared reference or are withheld, and the delta-method
+standard errors of the variance components are suppressed.
+
+Increments:
+  heterogeneity over the pooled rung: +96.8 log-likelihood units
+  dynamics over the RE rung:          +965.9
+  CRE block over RE-LAG:              +48.7
+
+== Nested chains and the nesting audit ===============================
+A nested model attaining a higher log-likelihood than the model
+nesting it is an optimisation failure.  The audit is reported at a
+strict tolerance of 1e-6 and at one anchored to the scale of the
+inference, max(1e-2, N * err(Q)).
+
+Chain I: heterogeneity before dynamics
+                               spec  p    loglik      Diss        LR df        p_LR
+SB      Shifted binomial (boundary) 13 -11576.12 0.2885707        NA NA          NA
+0                       CUBpanel(0) 20  -9348.56 0.0711945 4455.1236  7 0.00000e+00
+RE                     CUBpanel(RE) 23  -9251.80 0.0857089  193.5173  3 1.06117e-41
+RE-LAG             CUBpanel(RE-LAG) 25  -8285.86 0.0807700 1931.8865  2 0.00000e+00
+CRE-LAG           CUBpanel(CRE-LAG) 34  -8237.18 0.0828215   97.3564  9 5.38323e-17
+  smallest step +4.87e+01 | audit at 1e-6: pass | audit at 1.1e-02: pass
+
+Chain II: dynamics before heterogeneity
+                               spec  p    loglik      Diss        LR df        p_LR
+SB      Shifted binomial (boundary) 13 -11576.12 0.2885707        NA NA          NA
+0                       CUBpanel(0) 20  -9348.56 0.0711945 4455.1236  7 0.00000e+00
+LAG                   CUBpanel(LAG) 22  -8336.27 0.0798599 2024.5666  2 0.00000e+00
+RE-LAG             CUBpanel(RE-LAG) 25  -8285.86 0.0807700  100.8371  3 1.02681e-21
+CRE-LAG           CUBpanel(CRE-LAG) 34  -8237.18 0.0828215   97.3564  9 5.38323e-17
+  smallest step +4.87e+01 | audit at 1e-6: pass | audit at 1.1e-02: pass
+
+The two chains decompose the SAME total differently.  Observed
+persistence and permanent heterogeneity are confounded at short
+panel lengths; the branch makes the size of the confounding visible:
+  chain I  increments: +2227.6  +96.8  +965.9  +48.7
+  chain II increments: +2227.6  +1012.3  +50.4  +48.7
+
+== Correlation audit: H0 rho_12 = 0 ==================================
+Because Sigma is parameterised through its Cholesky factor,
+rho_12 = 0 is equivalent to L21 = 0, an INTERIOR point.  The
+restriction is therefore an ordinary chi^2_1 likelihood ratio.
+
+rho_12 estimate:                             +0.1985
+LR against the diagonal restriction:         0.0781 on 1 df, p = 0.7799
+  the grid was truncated by the time budget: 0 of 6 nodes evaluated
+
+VERDICT: UNINFORMATIVE CORNER.  The diagonal specification is implied, not because the correlation is zero but because nothing has been learned about it.
+
+== Coefficients, respondent-clustered standard errors ================
+A positive coefficient means more of the quantity named in its own
+equation.  AME is the average derivative of that quantity on the
+(0,1) scale; AME_ER is the average derivative of E(R_it) on the
+category scale.  Both are reported because they can disagree in
+sign.  Cholesky coordinates (log.L11, log.L22, L21) are listed for
+completeness and never tested.
+
+-- CUBpanel(RE-LAG) --
+                      est      se        z          p        AME     p_AME    AME_ER
+xi:(Intercept)   1.739778 0.35856   4.8521  1.222e-06         NA        NA        NA
+xi:LogIncome    -0.143255 0.03338  -4.2912  1.777e-05 -0.0218155 1.710e-05 -0.069959
+xi:Unemployed    0.279189 0.16308   1.7120  8.690e-02  0.0425162 8.636e-02  0.136342
+xi:Educ          0.032689 0.02429   1.3458  1.784e-01  0.0049781 1.792e-01  0.015964
+xi:Cohort       -0.005854 0.01712  -0.3420  7.324e-01 -0.0008914 7.323e-01 -0.002859
+xi:Female        0.028924 0.05583   0.5180  6.044e-01  0.0044047 6.044e-01  0.014125
+xi:Black         0.578551 0.13310   4.3468  1.381e-05  0.0881043 9.266e-06  0.282535
+xi:OtherR        0.136418 0.11036   1.2361  2.164e-01  0.0207744 2.148e-01  0.066620
+xi:P08          -0.066852 0.10745  -0.6221  5.338e-01 -0.0101805 5.338e-01 -0.032647
+xi:P10          -0.222708 0.16139  -1.3799  1.676e-01 -0.0339150 1.676e-01 -0.108759
+xi:Yr2010       -0.496192 0.12383  -4.0070  6.148e-05 -0.0755623 5.666e-05 -0.242315
+xi:Yr2012        0.305479 0.17671   1.7287  8.385e-02  0.0465196 8.385e-02  0.149180
+xi:Yr2014       -0.027316 0.20753  -0.1316  8.953e-01 -0.0041598 8.953e-01 -0.013340
+xi:lag_f         1.144025 0.03407  33.5834 2.928e-247  0.1742173 0.000e+00  0.558685
+ups:(Intercept) -2.909687 0.73942  -3.9351  8.317e-05         NA        NA        NA
+ups:LowEduc      2.559483 0.73906   3.4631  5.339e-04  0.1993495 1.019e-09 -0.060462
+ups:Cohort       0.100700 0.11202   0.8990  3.687e-01  0.0078432 3.646e-01 -0.002379
+ups:Female       0.575875 0.34680   1.6606  9.680e-02  0.0448530 7.714e-02 -0.013604
+ups:lag_u       -0.719808 0.53581  -1.3434  1.791e-01 -0.0560634 1.506e-01  0.017004
+del:(Intercept) -3.435338 0.27642 -12.4278  1.846e-35         NA        NA        NA
+del:Phone       -0.172757 0.32521  -0.5312  5.953e-01 -0.0093774 5.935e-01  0.001727
+del:LowEduc      0.980313 0.30610   3.2026  1.362e-03  0.0532121 9.126e-04 -0.009799
+log.L11         -3.238565 0.37120       NA         NA         NA        NA        NA
+log.L22          1.500000      NA       NA         NA         NA        NA        NA
+L21              0.907623 2.85019       NA         NA         NA        NA        NA
+sigma2_1         0.001538      NA       NA         NA         NA        NA        NA
+sigma2_2        20.909316      NA       NA         NA         NA        NA        NA
+sigma_12         0.035597      NA       NA         NA         NA        NA        NA
+rho_12           0.198489      NA       NA         NA         NA        NA        NA
+  cond(H) = 7.117e+05 | H positive definite: FALSE | max|sum_i score_i| = 2.24e+00 | KKT informative: FALSE
+  NOTE: frontier (sigma_2 -> infinity (sigma_2 = 4.57)).  The variance components are on a
+  boundary and their standard errors are withheld; the regression
+  coefficients above are unaffected.
+  sigma_2 -> infinity: the uncertainty effect behaves as a latent
+  class; refit with cub_prepare(..., random = "feeling").
+
+-- CUBpanel(CRE-LAG) --
+                         est      se          z         p        AME     p_AME     AME_ER
+xi:(Intercept)     1.0735389 0.84786   1.266169 2.055e-01         NA        NA         NA
+xi:LogIncome      -0.0347933 0.08186  -0.425050 6.708e-01 -5.030e-03 6.729e-01 -0.0214338
+xi:Unemployed      0.1919125 0.24367   0.787578 4.309e-01  2.775e-02 4.303e-01  0.1182241
+xi:Educ           -0.1949733 0.12266  -1.589542 1.119e-01 -2.819e-02 1.172e-01 -0.1201096
+xi:Cohort          0.0127641 0.02445   0.522112 6.016e-01  1.845e-03 5.990e-01  0.0078631
+xi:Female          0.0589571 0.08656   0.681115 4.958e-01  8.524e-03 4.842e-01  0.0363194
+xi:Black           0.8026525 0.15607   5.142760 2.707e-07  1.160e-01 7.469e-06  0.4944589
+xi:OtherR          0.2426481 0.13774   1.761580 7.814e-02  3.508e-02 7.557e-02  0.1494788
+xi:P08             0.1089308 0.23131   0.470935 6.377e-01  1.575e-02 6.396e-01  0.0671048
+xi:P10             0.1783817 0.39766   0.448578 6.537e-01  2.579e-02 6.559e-01  0.1098887
+xi:Yr2010         -0.4346777 0.08838  -4.918029 8.742e-07 -6.285e-02 9.696e-06 -0.2677750
+xi:Yr2012         -0.0006727 0.14769  -0.004555 9.964e-01 -9.726e-05 9.964e-01 -0.0004144
+xi:Yr2014         -0.2289427 0.16246  -1.409256 1.588e-01 -3.310e-02 1.651e-01 -0.1410358
+xi:lag_f           0.2544969 0.11917   2.135620 3.271e-02  3.680e-02 3.521e-02  0.1567780
+xi:LogIncome_bar  -0.1809075 0.08658  -2.089416 3.667e-02 -2.616e-02 3.316e-02 -0.1114446
+xi:Unemployed_bar  0.0614174 0.33162   0.185202 8.531e-01  8.880e-03 8.533e-01  0.0378350
+xi:Educ_bar        0.2080173 0.16735   1.243021 2.139e-01  3.008e-02 2.419e-01  0.1281451
+xi:Yr2010_bar     -0.4671775 0.30797  -1.516951 1.293e-01 -6.754e-02 1.363e-01 -0.2877958
+xi:Yr2012_bar     -0.2518241 0.44049  -0.571685 5.675e-01 -3.641e-02 5.714e-01 -0.1551314
+xi:Yr2014_bar     -0.1956558 0.58987  -0.331696 7.401e-01 -2.829e-02 7.411e-01 -0.1205301
+xi:y1_f            0.8469509 0.11397   7.431264 1.076e-13  1.225e-01 2.273e-13  0.5217481
+ups:(Intercept)   -4.0668344 2.16904  -1.874949 6.080e-02         NA        NA         NA
+ups:LowEduc        0.8290890 2.95095   0.280957 7.787e-01  5.068e-02 7.736e-01 -0.0322844
+ups:Cohort         0.1233223 0.15428   0.799343 4.241e-01  7.539e-03 4.146e-01 -0.0048021
+ups:Female         0.5224791 0.47077   1.109849 2.671e-01  3.194e-02 2.534e-01 -0.0203451
+ups:lag_u          0.2302981 1.21536   0.189490 8.497e-01  1.408e-02 8.508e-01 -0.0089677
+ups:LowEduc_bar    2.4508401 2.07295   1.182295 2.371e-01  1.498e-01 2.487e-01 -0.0954348
+ups:y1_u           2.5281115 1.35113   1.871112 6.133e-02  1.545e-01 3.785e-02 -0.0984437
+del:(Intercept)   -3.5489267 0.34682 -10.232809 1.414e-24         NA        NA         NA
+del:Phone         -0.2299532 0.34652  -0.663612 5.069e-01 -1.242e-02 5.031e-01  0.0029699
+del:LowEduc        1.1301490 0.37693   2.998338 2.715e-03  6.105e-02 1.266e-03 -0.0145964
+log.L11           -0.1163882 0.24126         NA        NA         NA        NA         NA
+log.L22            1.5000000      NA         NA        NA         NA        NA         NA
+L21                2.0451507 5.78389         NA        NA         NA        NA         NA
+sigma2_1           0.7923307      NA         NA        NA         NA        NA         NA
+sigma2_2          24.2681785      NA         NA        NA         NA        NA         NA
+sigma_12           1.8204492      NA         NA        NA         NA        NA         NA
+rho_12             0.4151516      NA         NA        NA         NA        NA         NA
+  cond(H) = 9.583e+05 | H positive definite: TRUE | max|sum_i score_i| = 4.12e+00 | KKT informative: FALSE
+  NOTE: frontier (sigma_2 -> infinity (sigma_2 = 4.93)).  The variance components are on a
+  boundary and their standard errors are withheld; the regression
+  coefficients above are unaffected.
+  sigma_2 -> infinity: the uncertainty effect behaves as a latent
+  class; refit with cub_prepare(..., random = "feeling").
+  NOTE: in this rung the variance components are CONDITIONAL on
+  (y_i1, xbar) and are not comparable with marginal values.
+
+
+== Profile interval for sigma^2_1 ====================================
+  sigma2_1 = 0.0015   95% profile [< 0.000691, > 0.00342]   (159 s)
+  A limit that could not be bracketed within the time budget is
+  reported as a one-sided bound rather than closed by extrapolation.
+
+== Test battery ======================================================
+                      hypothesis                       reference statistic  df         p
+                   beta_{-0} = 0          chi^2, Wald, clustered   109.668  12 6.961e-18
+                  gamma_{-0} = 0          chi^2, Wald, clustered    14.047   3  0.002842
+                  omega_{-0} = 0          chi^2, Wald, clustered    10.504   2  0.005238
+               rho_f = rho_u = 0                       chi^2, LR  1931.887   2 0.000e+00
+                   rho_f = rho_u                       chi^2, LR     8.555   1  0.003446
+                       Sigma = 0              chi-bar^2 WITHHELD   193.517 ---  withheld
+                       Sigma = 0 chi^2_3, conservative companion   193.517   3 1.061e-41
+                      rho_12 = 0     chi^2_1, LR, interior point     0.078   1    0.7799
+          CRE block = 0, jointly                       chi^2, LR    97.356   9 5.383e-17
+           (a) Mundlak means = 0          chi^2, Wald, clustered    12.141   7   0.09602
+      (b) initial conditions = 0          chi^2, Wald, clustered    73.772   2 9.564e-17
+ Shifted binomial vs CUBpanel(0)                    nominal only  4455.124   7 0.000e+00
+                                                                                    note
+                                                                                        
+                                                                                        
+                                                                                        
+                                                                                        
+                                                          rho_f = +1.144, rho_u = -0.720
+ plug-in information at the frontier: sigma_1 -> 0, sigma_2 -> infinity (sigma_2 = 7.49)
+                                                                                        
+                                         uninformative corner: Sigma diagonal is implied
+                                                                                        
+                                                         tests random-effects exogeneity
+                                                tests the conditioning on the first wave
+                            both mixing intercepts diverge under H0; slopes unidentified
+
+Reading notes.
+  Wald statistics use the respondent-clustered covariance; no Wald
+  statistic is ever applied to a variance component.
+  H0: Sigma = 0 lies on the boundary of the cone of positive
+  semi-definite matrices.  The simulated chi-bar-squared reference is
+  WITHHELD when the plug-in information comes from a boundary solution.
+  H0: rho_f = rho_u is not scale-free in magnitude; a rejection with
+  estimates of OPPOSITE SIGNS is.
+  The CRE block is tested jointly AND in halves: the Mundlak means test
+  random-effects exogeneity, the initial-condition terms test the
+  conditioning on the first wave.
+
+== Fit of the selected rung ==========================================
+Rung:                                        CUBpanel(CRE-LAG)
+Predictive quadrature order:                 31
+max |sum_r p_itr - 1|:                       1.7e-15
+Pooled normalised dissimilarity:             0.0828
+Mean log-score:                              1.7176
+
+                 1       2       3       4       5       6       7
+observed    0.1522  0.0817  0.1267  0.1806  0.1724  0.1020  0.1845
+fitted      0.1324  0.1208  0.1182  0.1803  0.1302  0.1457  0.1724
+difference  0.0198 -0.0391  0.0085  0.0003  0.0422 -0.0437  0.0121
+
+Dissimilarity by wave:
+  wave 2: 0.0788   wave 3: 0.0953
+
+Variance account: observed 4.031 vs implied 4.024 = E[Var] 2.851 + Var[E] 1.173 (ratio 0.998)
+
+Binned residuals over bins of the fitted conditional mean:
+         bin   n   mu    resid  band
+ [1.82,2.65] 487 2.28 -0.23403 0.149
+ (2.65,3.06] 486 2.82 -0.04422 0.158
+ (3.06,3.56] 486 3.31  0.01502 0.150
+    (3.56,4] 486 3.77  0.10216 0.149
+    (4,4.32] 486 4.17  0.11014 0.149
+ (4.32,4.65] 486 4.49  0.10426 0.149
+ (4.65,4.99] 486 4.81 -0.00835 0.151
+ (4.99,5.23] 486 5.13 -0.10400 0.158
+ (5.23,5.41] 486 5.32  0.13763 0.166
+ (5.41,6.21] 487 5.74 -0.06675 0.149
+  1 of 10 bins outside +-2/sqrt(n_b)
+
+== Quadrature order ==================================================
+The integral is evaluated on a FIXED Cholesky-scaled Gauss-Hermite
+product grid, so log-likelihoods along the ladder are comparable.
+
+Log-likelihood at the retained parameter vector, over Q:
+  Q nodes    loglik    deviation
+  9    81 -8237.105  0.088318453
+ 15   225 -8237.177  0.016433732
+ 21   441 -8237.197 -0.003076528
+ 27   729 -8237.194  0.000000000
+  |ll(Q = 15) - ll(Q = 27)| = 1.64e-02 against a tolerance of 1e-02
+  VERDICT: Q is insufficient
+  The selected rung is at a frontier, so it was not refitted at a higher
+  order; read its log-likelihood as a lower bound.
+
+== Subject effects (empirical Bayes) =================================
+                 sd_u  sd_v cor_uv cor_u_true cor_v_true cover_u cover_v
+theta estimated 0.004 2.232  0.969         NA         NA      NA      NA
+
+sigma_1 estimated 0.039 | sigma_2 estimated 4.573
+
+  sd(posterior means) < sigma is SHRINKAGE, not error.  The posterior
+  means are an ORDERING device; no p-value is attached to them.
+
+== Out-of-sample =====================================================
+not reported: withheld: the held-out split requires min T_i >= 3
+
+== Memory profile ====================================================
+The feeling feature is the logit of the plotting position (r - 0.5)/m and is
+monotone in the previous rating.  The uncertainty feature is
+ECCENTRICITY, V-shaped in the previous rating, so a single coefficient
+cannot summarise the uncertainty dynamics; rho_u < 0 means that a
+CENTRAL previous answer predicts higher uncertainty now.
+
+ previous eccentricity     phi upsilon   delta    ER share_evaluation share_indifference
+        1       1.0000 0.05386  0.3977 0.05296 2.472           0.5704             0.3766
+        2       0.6667 0.19493  0.4167 0.05296 2.986           0.5525             0.3946
+        3       0.3333 0.35331  0.4358 0.05296 3.526           0.5343             0.4127
+        4       0.0000 0.51691  0.4551 0.05296 4.048           0.5160             0.4310
+        5       0.3333 0.67696  0.4358 0.05296 4.564           0.5343             0.4127
+        6       0.6667 0.82543  0.4167 0.05296 5.076           0.5525             0.3946
+        7       1.0000 0.95264  0.3977 0.05296 5.548           0.5704             0.3766
+ share_shelter
+       0.05296
+       0.05296
+       0.05296
+       0.05296
+       0.05296
+       0.05296
+       0.05296
+
+Logit shift from the lowest to the highest previous rating, feeling:      +5.869
+Logit shift from a midpoint to an endpoint previous rating, uncertainty: -0.720
+
+== Collapse audit ====================================================
+V1 is computed by stats::glm.fit and uses nothing from the mixture
+code, so it is an independent confirmation.
+
+ id                                                 verification     value
+ V1 loglik CUBpanel(0) less shifted-binomial loglik from glm.fit 2.228e+03
+ V2                  largest fitted shelter weight over all rows 8.875e-02
+ V3                     mean uniform mass delivered per category 1.270e-01
+ V4                model-implied variance over observed variance    0.9983
+ V5            cold start improved on the warm-start CRE-LAG fit        no
+                                         reference
+                        0 if the collapse is exact
+                          0 if there is no shelter
+                       1/m = 0.1429 if upsilon > 0
+ 1 under correct dispersion (REPORTED, not tested)
+    if yes, the cold-start fit is the one reported
+
+From CUBpanel(0): mean upsilon 9.369e-01 (max 9.970e-01) | mean delta 5.293e-02 (max 8.875e-02)
+Model-implied total variance 4.024 against an observed 4.031 (ratio 0.998, sd ratio 0.999)
+
+VERDICT: no collapse.  All three components carry weight.
+
+Cold-start audit of CRE-LAG: warm start -8237.1772, cold start -8237.2055.  The warm-start fit stands.
+
+== Computing time ====================================================
+  self_checks       101.6 s
+  ladder           2494.5 s
+  rho_audit         151.6 s
+  coefficients      170.9 s
+  profile           158.6 s
+  tests            1186.3 s
+  quadrature         13.8 s
+  audit               0.0 s
+  total            4295.3 s
+
