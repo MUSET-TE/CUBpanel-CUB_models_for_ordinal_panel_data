@@ -64,7 +64,7 @@ The file `inst/extdata/gss_panel.csv` (outcome POLVIEWS) is a second example.
   panels and the GSS application.
 * `replication/monte_carlo.R`: the repeated-sampling study (Section 4.2, Table 9).
 * `replication/compare_with_CUB.R`: the comparison with the CRAN package **CUB** (Section 3.2,
-  Table 3); needs the packages `CUB` and `Formula`.
+  Table 4); needs the packages `CUB` and `Formula`.
 
 ## Repository layout
 

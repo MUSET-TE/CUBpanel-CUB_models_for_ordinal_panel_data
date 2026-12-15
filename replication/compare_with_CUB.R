@@ -1,6 +1,6 @@
 ## =====================================================================
 ## CUBpanel: An R and Shiny Application for Ordinal Panel Data
-## Replication script for Section 3.2 and Table 3: agreement of
+## Replication script for Section 3.2 and Table 4: agreement of
 ## CUBpanel(0) with GEM() of the CUB package on the pooled estimation
 ## rows of panel B.
 ##
@@ -18,7 +18,7 @@ DB <- cub_prepare(dB, id = "Respondent", time = "Period",
   feeling     = ~ Gender + Experience + Inflation,
   uncertainty = ~ Education + Delivery_Speed + Customer_Service,
   shelter     = ~ Inflation)
-## the CUBpanel(0) fit of the full analysis, as reported in Table 3
+## the CUBpanel(0) fit of the full analysis, as reported in Table 4
 ctl <- cubpanel_control(rho_budget = 600, profile_budget = 600)
 anB <- cubpanel_analyse(DB, control = ctl)
 f0  <- anB$fits[["0"]]
@@ -57,4 +57,4 @@ tab <- data.frame(parameter = names(f0$th),
                   CUB_GEM  = round(gem[ord], 3),
                   SE_GEM   = round(se[ord], 3), row.names = NULL)
 print(tab)
-write.csv(tab, "table3_CUB_comparison.csv", row.names = FALSE)
+write.csv(tab, "table4_CUB_comparison.csv", row.names = FALSE)
